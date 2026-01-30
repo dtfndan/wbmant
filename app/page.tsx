@@ -65,26 +65,36 @@ export default function Home() {
 
   return (
     <main>
-      {screen === 'login' && <LoginScreen onLogin={handleLogin} />}
+      {screen === 'login' && (
+        <div className="animate-page">
+          <LoginScreen onLogin={handleLogin} />
+        </div>
+      )}
 
       {screen === 'employee' && currentUser && (
-        <EmployeeForm
-          user={currentUser}
-          onLogout={handleLogout}
-          onSuccess={handleSuccess}
-        />
+        <div className="animate-page">
+          <EmployeeForm
+            user={currentUser}
+            onLogout={handleLogout}
+            onSuccess={handleSuccess}
+          />
+        </div>
       )}
 
       {screen === 'admin' && (
-        <AdminDashboard onLogout={handleLogout} />
+        <div className="animate-page">
+          <AdminDashboard onLogout={handleLogout} />
+        </div>
       )}
 
       {screen === 'success' && (
-        <SuccessScreen
-          clientName={lastClient}
-          onNewRecord={() => setScreen('employee')}
-          onLogout={handleLogout}
-        />
+        <div className="animate-page">
+          <SuccessScreen
+            clientName={lastClient}
+            onNewRecord={() => setScreen('employee')}
+            onLogout={handleLogout}
+          />
+        </div>
       )}
     </main>
   );

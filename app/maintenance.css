@@ -50,13 +50,15 @@
 
 .login-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: #f9fafb;
-  /* gray-50 */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
+  overflow-y: auto;
+  /* Allow scroll */
 }
 
 .login-content {
@@ -66,6 +68,42 @@
   flex-direction: column;
   align-items: center;
   animation: fadeIn 0.4s ease-out;
+}
+
+.login-logo-container {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.login-logo-img {
+  max-width: 250px;
+  height: auto;
+  transition: all 0.3s ease;
+}
+
+/* Adjust layout when height is small (e.g. Horizontal mobile or Keyboard Open) */
+@media (max-height: 600px) {
+  .login-screen {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    justify-content: center;
+    /* Keep centered in the reduced space */
+  }
+
+  .login-logo-img {
+    max-width: 180px;
+    /* Smaller logo */
+  }
+
+  .login-logo-container {
+    margin-bottom: 0.5rem;
+  }
+
+  .login-subtitle {
+    margin-bottom: 1rem;
+  }
 }
 
 .login-icon {
@@ -1361,4 +1399,96 @@ textarea.input-field {
 
 .mb-4 {
   margin-bottom: 1rem;
+}
+
+/* ==========================================
+   ENHANCED UI - PROFESSIONAL ANIMATIONS & COMPONENTS
+   ========================================== */
+
+/* Page Transitions */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page {
+  animation: fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+/* Button Micro-interactions */
+button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Professional Admin Tabs (Pill Design) */
+.admin-tabs-container {
+  display: flex;
+  background-color: white;
+  padding: 0.35rem;
+  border-radius: 0.75rem;
+  /* Slightly rounded */
+  margin: 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-tab-btn {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  background: transparent;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
+  /* slate-500 */
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.admin-tab-btn:hover {
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+.admin-tab-btn.active {
+  color: #2563eb;
+  /* blue-600 */
+  background-color: #eff6ff;
+  /* blue-50 */
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* Enhanced Modal Animation */
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-content {
+  animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }

@@ -42,7 +42,7 @@ export default function EmployeeForm({ user, onLogout, onSuccess }: EmployeeForm
     setShowDropdown(false);
   };
 
-  const registerArrival = () => setArrivalTime(new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }));
+  const registerArrival = () => setArrivalTime(new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }));
 
   const handleSubmit = async () => {
     if (!selectedClient || !arrivalTime || !hasSignature) {
@@ -50,8 +50,8 @@ export default function EmployeeForm({ user, onLogout, onSuccess }: EmployeeForm
       return;
     }
 
-    setSubmitting(true);
-    const servicesArr = Object.entries(services)
+      setSubmitting(true);
+      const servicesArr = Object.entries(services)
       .filter(([_, v]) => v)
       .map(([k]) => k === 'otro' ? otherText : k.charAt(0).toUpperCase() + k.slice(1));
 
@@ -66,6 +66,52 @@ export default function EmployeeForm({ user, onLogout, onSuccess }: EmployeeForm
         notes,
         signed: true
       });
+
+      // Send Email Notification
+      if (selectedClientData?.email) {
+        try {
+          await fetch('/api/send-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              to: selectedClientData.email,
+              subject: `🔧 Reporte de Servicio Completado - ${selectedClientData.company}`,
+              html: `
+                <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+                  <div style="background-color: #2563eb; padding: 20px; text-align: center;">
+                    <h2 style="color: white; margin: 0;">Reporte de Servicio</h2>
+                    <p style="color: #bfdbfe; margin: 5px 0 0;">AROMA SCENT</p>
+                  </div>
+                  <div style="padding: 24px; background-color: #ffffff;">
+                    <p>Hola <strong>${selectedClientData.company}</strong>,</p>
+                    <p>Le informamos que se ha completado exitosamente una visita de mantenimiento en sus instalaciones.</p>
+                    
+                    <div style="background-color: #f9fafb; padding: 16px; border-radius: 8px; margin: 20px 0;">
+                      <p style="margin: 8px 0;"><strong>📅 Fecha:</strong> ${dateStr}</p>
+                      <p style="margin: 8px 0;"><strong>⏰ Hora:</strong> ${arrivalTime}</p>
+                      <p style="margin: 8px 0;"><strong>👤 Técnico:</strong> ${user.name}</p>
+                      <p style="margin: 8px 0;"><strong>📍 Ubicación:</strong> ${selectedClientData.address}</p>
+                    </div>
+
+                    <p><strong>Servicios Realizados:</strong></p>
+                    <ul style="background-color: #eff6ff; padding: 15px 15px 15px 35px; border-radius: 8px; color: #1e40af;">
+                      ${servicesArr.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+
+                    ${notes ? `<p><strong>Observaciones:</strong><br/>${notes}</p>` : ''}
+                    
+                    <p style="color: #6b7280; font-size: 14px; margin-top: 30px; text-align: center;">Este es un mensaje automático, por favor no responder.</p>
+                  </div>
+                </div>
+              `
+            })
+          });
+        } catch (emailError) {
+          console.error("Error enviando correo:", emailError);
+          // Non-blocking error
+        }
+      }
+
       onSuccess(selectedClientData?.company || '');
     } catch (e) {
       console.error(e);
@@ -89,6 +135,7 @@ export default function EmployeeForm({ user, onLogout, onSuccess }: EmployeeForm
           alignItems: 'flex-start'
         }}>
           <div>
+            <p style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.05em', margin: 0, opacity: 0.9 }}>AROMA SCENT</p>
             <h1 style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 0.25rem 0' }}>Nuevo Registro</h1>
             <p style={{ fontSize: '0.875rem', opacity: 0.9, margin: 0 }}>{user.name} - {dateStr}</p>
           </div>
@@ -264,7 +311,7 @@ export default function EmployeeForm({ user, onLogout, onSuccess }: EmployeeForm
               overflow: 'hidden',
               backgroundColor: 'white'
             }}>
-              <SignatureCanvas onSignature={setHasSignature} width={340} height={120} />
+              <SignatureCanvas onSignature={setHasSignature} width={340} height={80} />
             </div>
           </div>
 

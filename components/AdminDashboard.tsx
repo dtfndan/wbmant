@@ -136,7 +136,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [endDate, setEndDate] = useState('');
 
   // Modal state
-  const [modalMode, setModalMode] = useState<'none' | 'add_employee' | 'add_client' | 'edit_client'>('none');
+  const [modalMode, setModalMode] = useState<'none' | 'add_employee' | 'edit_employee' | 'add_client' | 'edit_client'>('none');
   const [formData, setFormData] = useState<any>({});
 
   const now = new Date();
@@ -196,9 +196,13 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   };
 
   // Handlers
-  const handleAddEmployee = async () => {
+  const handleEmployeeSubmit = async () => {
     if (formData.name && formData.username && formData.password) {
-      await UserService.add({ ...formData, role: 'employee' });
+      if (modalMode === 'add_employee') {
+        await UserService.add({ ...formData, role: 'employee' });
+      } else {
+        await UserService.update(formData.id, formData);
+      }
       const users = await UserService.getAll();
       setEmployeesData(users);
       setModalMode('none');
@@ -251,6 +255,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
         boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
       }}>
         <div>
+          <p style={{ color: '#cbd5e1', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.05em', margin: 0 }}>AROMA SCENT</p>
           <h1 style={{ color: 'white', fontWeight: 700, fontSize: '1.125rem', margin: '0 0 0.125rem 0' }}>Panel Admin</h1>
           <p style={{ color: '#94a3b8', fontSize: '0.875rem', margin: 0 }}>{dateStr}</p>
         </div>
@@ -264,56 +269,19 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
         }}>Salir</button>
       </div>
 
-      {/* Tabs - flex border-b border-gray-200 */}
-      <div style={{
-        display: 'flex',
-        borderBottom: '1px solid #e5e7eb',
-        backgroundColor: 'white'
-      }}>
+      {/* Tabs - Professional Look */}
+      <div className="admin-tabs-container">
         <button
           onClick={() => setTab('activity')}
-          style={{
-            flex: 1,
-            padding: '0.5rem',
-            fontSize: '0.75rem',
-            fontWeight: 500,
-            color: tab === 'activity' ? '#2563eb' : '#6b7280',
-            borderBottom: tab === 'activity' ? '2px solid #2563eb' : '2px solid transparent',
-            background: 'none',
-            border: 'none',
-            borderBottomStyle: 'solid',
-            cursor: 'pointer'
-          }}
+          className={`admin-tab-btn ${tab === 'activity' ? 'active' : ''}`}
         >Actividades</button>
         <button
           onClick={() => setTab('employees')}
-          style={{
-            flex: 1,
-            padding: '0.5rem',
-            fontSize: '0.75rem',
-            fontWeight: 500,
-            color: tab === 'employees' ? '#2563eb' : '#6b7280',
-            borderBottom: tab === 'employees' ? '2px solid #2563eb' : '2px solid transparent',
-            background: 'none',
-            border: 'none',
-            borderBottomStyle: 'solid',
-            cursor: 'pointer'
-          }}
+          className={`admin-tab-btn ${tab === 'employees' ? 'active' : ''}`}
         >Empleados</button>
         <button
           onClick={() => setTab('clients')}
-          style={{
-            flex: 1,
-            padding: '0.5rem',
-            fontSize: '0.75rem',
-            fontWeight: 500,
-            color: tab === 'clients' ? '#2563eb' : '#6b7280',
-            borderBottom: tab === 'clients' ? '2px solid #2563eb' : '2px solid transparent',
-            background: 'none',
-            border: 'none',
-            borderBottomStyle: 'solid',
-            cursor: 'pointer'
-          }}
+          className={`admin-tab-btn ${tab === 'clients' ? 'active' : ''}`}
         >Clientes</button>
       </div>
 
@@ -571,16 +539,28 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                     <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: 0 }}>@{e.username}</p>
                   </div>
                   {e.role !== 'admin' && (
-                    <button onClick={() => setShowConfirm({ type: 'employee', data: e })} style={{
-                      color: '#ef4444',
-                      fontSize: '0.75rem',
-                      fontWeight: 500,
-                      padding: '0.25rem 0.75rem',
-                      backgroundColor: '#fef2f2',
-                      borderRadius: '9999px',
-                      border: 'none',
-                      cursor: 'pointer'
-                    }}>Eliminar</button>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <button onClick={() => { setFormData(e); setModalMode('edit_employee'); }} style={{
+                        color: '#2563eb',
+                        fontSize: '0.75rem',
+                        fontWeight: 500,
+                        padding: '0.25rem 0.75rem',
+                        backgroundColor: '#eff6ff',
+                        borderRadius: '9999px',
+                        border: 'none',
+                        cursor: 'pointer'
+                      }}>Editar</button>
+                      <button onClick={() => setShowConfirm({ type: 'employee', data: e })} style={{
+                        color: '#ef4444',
+                        fontSize: '0.75rem',
+                        fontWeight: 500,
+                        padding: '0.25rem 0.75rem',
+                        backgroundColor: '#fef2f2',
+                        borderRadius: '9999px',
+                        border: 'none',
+                        cursor: 'pointer'
+                      }}>Eliminar</button>
+                    </div>
                   )}
                 </div>
               ))}
@@ -683,11 +663,11 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
             maxWidth: '20rem'
           }}>
             <h3 style={{ fontWeight: 700, color: '#1f2937', marginBottom: '0.75rem' }}>
-              {modalMode === 'add_employee' ? 'Nuevo Empleado' : (modalMode === 'add_client' ? 'Nuevo Cliente' : 'Editar Cliente')}
+              {modalMode.includes('employee') ? (modalMode === 'add_employee' ? 'Nuevo Empleado' : 'Editar Empleado') : (modalMode === 'add_client' ? 'Nuevo Cliente' : 'Editar Cliente')}
             </h3>
 
             <div>
-              {modalMode === 'add_employee' ? (
+              {modalMode.includes('employee') ? (
                 <>
                   <input
                     placeholder="Nombre completo"
@@ -801,7 +781,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                 cursor: 'pointer'
               }}>Cancelar</button>
               <button
-                onClick={modalMode === 'add_employee' ? handleAddEmployee : handleClientSubmit}
+                onClick={modalMode.includes('employee') ? handleEmployeeSubmit : handleClientSubmit}
                 style={{
                   flex: 1,
                   padding: '0.5rem',

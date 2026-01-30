@@ -59,6 +59,9 @@ export const UserService = {
     // Simple password check (secure apps should use Firebase Auth)
     if (user.password === pass) return { id: snapshot.docs[0].id, ...user };
     return null;
+  },
+  update: async (id: string, user: Partial<User>) => {
+    return await updateDoc(doc(db, USERS_COL, id), user);
   }
 };
 
