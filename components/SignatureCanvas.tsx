@@ -95,16 +95,8 @@ export default function SignatureCanvas({ onSignature, width = 240, height = 80 
       </div>
       <button 
         onClick={(e) => { e.preventDefault(); clear(); }} 
-        style={{
-          background: 'none',
-          border: 'none',
-          color: '#2563eb',
-          fontSize: '0.875rem',
-          fontWeight: 600,
-          cursor: 'pointer',
-          padding: '0.5rem 0',
-          marginTop: '0.25rem'
-        }}
+        className="btn-link touch-none"
+        style={{ marginTop: '0.25rem', display: 'block' }}
       >
         Limpiar
       </button>

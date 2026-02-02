@@ -124,240 +124,124 @@ export default function EmployeeForm({ user, onLogout, onSuccess }: EmployeeForm
   return (
     <div className="page-wrapper">
       <div className="app-container full-height">
-        {/* Header */}
-        {/* Header */}
-        <div style={{
-          backgroundColor: '#2563eb',
-          padding: '1.5rem 1rem',
-          color: 'white',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-start'
-        }}>
+        <div className="header-employee">
           <div>
-            <p style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.05em', margin: 0, opacity: 0.9 }}>AROMA SCENT</p>
-            <h1 style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 0.25rem 0' }}>Nuevo Registro</h1>
-            <p style={{ fontSize: '0.875rem', opacity: 0.9, margin: 0 }}>{user.name} - {dateStr}</p>
+            <p className="opacity-90 text-xs font-bold tracking-wider mb-0">AROMA SCENT</p>
+            <h1>Nuevo Registro</h1>
+            <p>{user.name} - {dateStr}</p>
           </div>
-          <button onClick={onLogout} style={{
-            color: 'white',
-            background: 'none',
-            border: 'none',
-            fontSize: '0.875rem',
-            cursor: 'pointer',
-            padding: '0.25rem'
-          }}>Salir</button>
+          <button onClick={onLogout} className="btn-logout">Salir</button>
         </div>
 
-        {/* Content */}
         <div className="content-scroll">
-          {/* Client Search */}
-          <div className="section" style={{ padding: '1rem', paddingBottom: '0.5rem' }}>
-            <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#374151', marginBottom: '0.5rem' }}>Buscar Cliente</label>
-            <div style={{ position: 'relative' }}>
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => { setSearchTerm(e.target.value); setShowDropdown(true); setSelectedClient(''); }}
-                onFocus={() => setShowDropdown(true)}
-                placeholder="Escriba para buscar..."
-                style={{
-                  width: '100%',
-                  padding: '0.75rem 1rem',
-                  borderRadius: '0.75rem',
-                  border: '1px solid #e5e7eb',
-                  fontSize: '1rem',
-                  outline: 'none',
-                  color: '#1f2937'
-                }}
-              />
-              
-              {showDropdown && searchTerm && (
-                <div style={{
-                  position: 'absolute',
-                  top: '100%',
-                  left: 0,
-                  right: 0,
-                  backgroundColor: 'white',
-                  marginTop: '0.5rem',
-                  borderRadius: '0.75rem',
-                  boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
-                  border: '1px solid #e5e7eb',
-                  zIndex: 10,
-                  maxHeight: '15rem',
-                  overflowY: 'auto'
-                }}>
-                  {filteredClients.length > 0 ? filteredClients.map(c => (
-                    <div key={c.id} onClick={() => selectClient(c)} style={{
-                      padding: '0.75rem 1rem',
-                      borderBottom: '1px solid #f3f4f6',
-                      cursor: 'pointer'
-                    }}>
-                      <p style={{ fontWeight: 600, color: '#1f2937', margin: 0 }}>{c.company}</p>
-                      <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: 0 }}>{c.address}</p>
-                    </div>
-                  )) : <div style={{ padding: '1rem', textAlign: 'center', color: '#6b7280' }}>No encontrado</div>}
-                </div>
-              )}
+          <div className="p-4 space-y-4">
+            {/* Client Search */}
+            <div className="section">
+              <label className="input-label">Buscar Cliente</label>
+              <div style={{ position: 'relative' }}>
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => { setSearchTerm(e.target.value); setShowDropdown(true); setSelectedClient(''); }}
+                  onFocus={() => setShowDropdown(true)}
+                  placeholder="Escriba para buscar..."
+                  className="input-field"
+                />
+                
+                {showDropdown && searchTerm && (
+                  <div className="dropdown">
+                    {filteredClients.length > 0 ? filteredClients.map(c => (
+                      <div key={c.id} onClick={() => selectClient(c)} className="dropdown-item">
+                        <p className="dropdown-item-title">{c.company}</p>
+                        <p className="dropdown-item-subtitle">{c.address}</p>
+                      </div>
+                    )) : <div className="dropdown-empty">No encontrado</div>}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
 
-          {selectedClientData && (
-            <div className="card card-info section animate-fade-in">
-              <p className="chip chip-primary mb-2">Cliente seleccionado</p>
-              <h3 className="card-title">{selectedClientData.company}</h3>
-              <p className="card-subtitle">{selectedClientData.address}</p>
-              <p className="card-meta">{selectedClientData.contact}</p>
-              {selectedClientData.email && <p className="card-meta" style={{ color: 'var(--primary)' }}>✉️ {selectedClientData.email}</p>}
-            </div>
-          )}
+            {selectedClientData && (
+              <div className="card card-info animate-fade-in">
+                <p className="chip chip-primary mb-2">Cliente seleccionado</p>
+                <h3 className="card-title">{selectedClientData.company}</h3>
+                <p className="card-subtitle">{selectedClientData.address}</p>
+                <p className="card-meta">{selectedClientData.contact}</p>
+                {selectedClientData.email && <p className="card-meta" style={{ color: 'var(--primary)' }}>✉️ {selectedClientData.email}</p>}
+              </div>
+            )}
 
-          {/* Arrival Time */}
-          <div style={{ padding: '0 1rem 1rem 1rem' }}>
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '1rem',
-              border: '1px solid #e5e7eb',
-              borderRadius: '1rem',
-              backgroundColor: 'white'
-            }}>
+            {/* Arrival Time */}
+            <div className="time-display">
               <div>
-                <p style={{ fontSize: '0.875rem', color: '#374151', margin: '0 0 0.25rem 0' }}>Hora de llegada</p>
-                <p style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1f2937', margin: 0 }}>
+                <p className="time-label">Hora de llegada</p>
+                <p className="time-value">
                   {arrivalTime || '--:--'}
                 </p>
               </div>
-              <button onClick={registerArrival} style={{
-                backgroundColor: '#22c55e',
-                color: 'white',
-                border: 'none',
-                padding: '0.5rem 1.5rem',
-                borderRadius: '9999px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                fontSize: '0.875rem'
-              }}>Registrar</button>
+              <button onClick={registerArrival} className="btn-success">Registrar</button>
             </div>
-          </div>
 
-          {/* Services */}
-          <div style={{ padding: '0 1rem 1rem 1rem' }}>
-            <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#374151', marginBottom: '0.75rem' }}>Servicios</label>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '0.75rem'
-            }}>
-              {[
-                ['preventivo', 'Preventivo'],
-                ['reparacion', 'Reparación'],
-                ['instalacion', 'Instalación'],
-                ['limpieza', 'Limpieza'],
-                ['revision', 'Revisión'],
-                ['otro', 'Otro']
-              ].map(([k, l]) => (
-                <label key={k} style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  padding: '0.75rem',
-                  border: '1px solid #e5e7eb',
-                  borderRadius: '0.75rem',
-                  backgroundColor: 'white',
-                  cursor: 'pointer'
-                }}>
-                  <input
-                    type="checkbox"
-                    checked={services[k] || false}
-                    onChange={() => setServices(prev => ({ ...prev, [k]: !prev[k] }))}
-                    style={{
-                      width: '1.25rem',
-                      height: '1.25rem',
-                      borderRadius: '0.25rem',
-                      borderColor: '#d1d5db'
-                    }}
-                  />
-                  <span style={{ fontSize: '0.875rem', color: '#374151' }}>{l}</span>
-                </label>
-              ))}
+            {/* Services */}
+            <div>
+              <label className="input-label">Servicios</label>
+              <div className="services-grid">
+                {[
+                  ['preventivo', 'Preventivo'],
+                  ['reparacion', 'Reparación'],
+                  ['instalacion', 'Instalación'],
+                  ['limpieza', 'Limpieza'],
+                  ['revision', 'Revisión'],
+                  ['otro', 'Otro']
+                ].map(([k, l]) => (
+                  <label key={k} className={`service-checkbox ${services[k] ? 'checked' : ''}`}>
+                    <input
+                      type="checkbox"
+                      checked={services[k] || false}
+                      onChange={() => setServices(prev => ({ ...prev, [k]: !prev[k] }))}
+                    />
+                    <span>{l}</span>
+                  </label>
+                ))}
+              </div>
+              {services.otro && (
+                <input
+                  type="text"
+                  value={otherText}
+                  onChange={(e) => setOtherText(e.target.value)}
+                  placeholder="Especificar..."
+                  className="input-field mt-2"
+                />
+              )}
             </div>
-            {services.otro && (
-              <input
-                type="text"
-                value={otherText}
-                onChange={(e) => setOtherText(e.target.value)}
-                placeholder="Especificar..."
-                style={{
-                  width: '100%',
-                  marginTop: '0.75rem',
-                  padding: '0.75rem',
-                  borderRadius: '0.75rem',
-                  border: '1px solid #e5e7eb',
-                  fontSize: '0.875rem',
-                  outline: 'none'
-                }}
+
+            {/* Signature */}
+            <div style={{ width: '90%', margin: '0 auto' }}>
+              <label className="input-label">Firma del cliente</label>
+              <SignatureCanvas onSignature={setHasSignature} width={600} height={160} />
+            </div>
+
+            {/* Notes */}
+            <div>
+              <label className="input-label">Notas</label>
+              <textarea
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Observaciones..."
+                className="input-field"
               />
-            )}
-          </div>
+            </div>
 
-          {/* Signature */}
-          <div style={{ padding: '0 1rem 1rem 1rem' }}>
-            <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#374151', marginBottom: '0.75rem' }}>Firma del cliente</label>
-            <div style={{
-              border: '1px solid #e5e7eb',
-              borderRadius: '1rem',
-              overflow: 'hidden',
-              backgroundColor: 'white'
-            }}>
-              <SignatureCanvas onSignature={setHasSignature} width={340} height={80} />
+            <div className="pb-20">
+              <button
+                onClick={handleSubmit}
+                disabled={submitting}
+                className="btn-primary"
+              >
+                {submitting ? 'Enviando...' : 'Enviar Registro'}
+              </button>
             </div>
           </div>
-
-          {/* Notes */}
-          <div style={{ padding: '0 1rem 1.5rem 1rem' }}>
-            <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#374151', marginBottom: '0.75rem' }}>Notas</label>
-            <textarea
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Observaciones..."
-              style={{
-                width: '100%',
-                height: '5rem',
-                padding: '0.75rem',
-                borderRadius: '0.75rem',
-                border: '1px solid #e5e7eb',
-                fontSize: '0.875rem',
-                resize: 'none',
-                outline: 'none',
-                fontFamily: 'inherit'
-              }}
-            />
-          </div>
-
-          <div style={{ padding: '0 1rem 2rem 1rem' }}>
-            <button
-              onClick={handleSubmit}
-              disabled={submitting}
-              style={{
-                width: '100%',
-                padding: '1rem',
-                backgroundColor: '#2563eb',
-                color: 'white',
-                border: 'none',
-                borderRadius: '1rem',
-                fontSize: '1rem',
-                fontWeight: 600,
-                cursor: submitting ? 'wait' : 'pointer',
-                opacity: submitting ? 0.8 : 1
-              }}
-            >
-              {submitting ? 'Enviando...' : 'Enviar Registro'}
-            </button>
-          </div>
-
-          <div style={{ height: '1rem' }}></div>
         </div>
       </div>
     </div>

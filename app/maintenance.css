@@ -686,6 +686,7 @@ textarea.input-field {
 
 .signature-canvas {
   width: 100%;
+  height: auto;
   display: block;
   touch-action: none;
 }
@@ -1405,6 +1406,57 @@ textarea.input-field {
    ENHANCED UI - PROFESSIONAL ANIMATIONS & COMPONENTS
    ========================================== */
 
+/* Typography Utilities */
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+
+.opacity-90 {
+  opacity: 0.9;
+}
+
+/* Spacing Utilities */
+.p-4 {
+  padding: 1rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.pb-20 {
+  padding-bottom: 5rem;
+}
+
+/* For content above FAB/Bottom nav */
+
+/* Enhanced UI - PROFESSIONAL ANIMATIONS & COMPONENTS */
 /* Page Transitions */
 @keyframes fadeInSlide {
   from {
@@ -1421,7 +1473,6 @@ textarea.input-field {
 .animate-page {
   animation: fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   width: 100%;
-  will-change: transform, opacity;
 }
 
 /* Button Micro-interactions */
