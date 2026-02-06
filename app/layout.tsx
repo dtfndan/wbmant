@@ -8,7 +8,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "AGL Mantenimiento",
+  title: "aroma scent",
   description: "Sistema de gestión de mantenimiento preventivo y correctivo",
 };
 

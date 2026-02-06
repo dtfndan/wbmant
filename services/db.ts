@@ -8,6 +8,7 @@ export interface User {
   username: string;
   password?: string; // Storing plain text as per artifact simpler logic, normally should hash
   role: 'admin' | 'employee';
+  email?: string;
 }
 
 export interface Client {
@@ -37,7 +38,6 @@ const USERS_COL = 'users';
 const CLIENTS_COL = 'clients';
 const VISITS_COL = 'visits';
 
-// Helpers
 export const UserService = {
   getAll: async () => {
     const q = query(collection(db, USERS_COL));
@@ -59,6 +59,12 @@ export const UserService = {
     // Simple password check (secure apps should use Firebase Auth)
     if (user.password === pass) return { id: snapshot.docs[0].id, ...user };
     return null;
+  },
+  getUserByUsername: async (username: string) => {
+    const q = query(collection(db, USERS_COL), where("username", "==", username));
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return null;
+    return { id: snapshot.docs[0].id, ...snapshot.docs[0].data() } as User;
   },
   update: async (id: string, user: Partial<User>) => {
     return await updateDoc(doc(db, USERS_COL, id), user);
